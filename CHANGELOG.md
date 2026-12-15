@@ -11,8 +11,6 @@ and this project adheres to [Break Versioning](https://www.taoensso.com/break-ve
 
 ### Changed
 
-- `Config#to_data` now uses one `Data` class for a configurable class and all of its subclasses, instead of a new `Data` class for each subclass. A subclass gets its own `Data` class only when it adds a setting. This saves memory in apps with many subclasses. As a result, `#to_data` for a class and its subclass now returns equal objects when their values are equal. (@timriley)
-
 ### Deprecated
 
 ### Removed
@@ -21,7 +19,15 @@ and this project adheres to [Break Versioning](https://www.taoensso.com/break-ve
 
 ### Security
 
-[Unreleased]: https://github.com/dry-rb/dry-configurable/compare/v1.4.0...main
+[Unreleased]: https://github.com/dry-rb/dry-configurable/compare/v1.4.1...main
+
+## [1.4.1] - 2026-12-15
+
+### Changed
+
+- `Config#to_data` now uses one `Data` class for a configurable class and all of its subclasses, instead of a new `Data` class for each subclass. A subclass gets its own `Data` class only when it adds a setting. This saves memory in apps with many subclasses. As a result, `#to_data` for a class and its subclass now returns equal objects when their values are equal. (@timriley)
+
+[1.4.0]: https://github.com/dry-rb/dry-configurable/compare/v1.4.0...v1.4.1
 
 ## [1.4.0] - 2026-05-13
 
