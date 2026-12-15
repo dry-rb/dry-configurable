@@ -377,6 +377,33 @@ RSpec.describe Dry::Configurable::Config do
       expect(first.to_data.class).to equal(second.to_data.class)
     end
 
+    context "with subclasses" do
+      it "shares one Data class between a class and its subclasses" do
+        klass.setting :db
+        subclass = Class.new(klass)
+        grandchild = Class.new(subclass)
+
+        data_classes = [klass, subclass, grandchild].map { |k| k.config.finalize!.to_data.class }
+
+        expect(data_classes.uniq.size).to eq 1
+      end
+
+      it "returns equal data for a class and its subclass when their values are equal" do
+        klass.setting :db, default: "sqlite"
+        subclass = Class.new(klass)
+
+        expect(subclass.config.finalize!.to_data).to eql(klass.config.finalize!.to_data)
+      end
+
+      it "gives a subclass that adds a setting its own Data class with the new member" do
+        klass.setting :db
+        subclass = Class.new(klass) { setting :pool }
+
+        expect(klass.config.finalize!.to_data.members).to eq %i[db]
+        expect(subclass.config.finalize!.to_data.members).to eq %i[db pool]
+      end
+    end
+
     it "captures mutable values by reference (not deep-frozen by default)" do
       klass.setting :list, default: []
       klass.finalize!
